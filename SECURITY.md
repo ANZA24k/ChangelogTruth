@@ -13,3 +13,5 @@ Model output cannot directly set an outcome. Deterministic aggregation checks ev
 Receipt hashes use sorted, compact, ASCII-escaped JSON encoded as UTF-8, excluding the receipt's own hash field. They provide tamper detection and linkage, not secrecy or signatures independent of the blockchain. All submitted material is public. No code execution or external CI run is performed by the contract.
 
 Report vulnerabilities privately through the repository owner's GitHub contact before publishing exploitable details. No third-party audit is claimed.
+
+Studio is a development environment and exposes deployer code upgrades outside this contract's public methods. Locked data and append-only receipts are guarantees of the published contract logic, not a promise that a simulator operator or authorized code upgrade cannot replace that logic. Reviewers should pin the deployed source SHA-256 and transaction history in VALIDATION.md. No production immutability or independent security audit is claimed.

@@ -210,3 +210,17 @@ def test_claim_must_be_in_notes():
     p, _, _, _ = sample()
     p['claims'] = ['invented claim']
     with pytest.raises(ValueError, match='absent'): h['policy'](j(p))
+
+
+@pytest.mark.parametrize('mode', ['dict', 'json', 'fenced'])
+def test_provider_json_formats(mode):
+    p, b, _, result = sample()
+    value = result if mode == 'dict' else j(result)
+    if mode == 'fenced': value = '```json\n' + value + '\n```'
+    parsed = h['model_result'](value)
+    assert h['verdict'](parsed, p, b) == 'ACCURATE'
+
+
+def test_model_duplicate_keys_rejected():
+    with pytest.raises(ValueError, match='duplicate'):
+        h['model_result']('{"claims":[],"claims":[]}')

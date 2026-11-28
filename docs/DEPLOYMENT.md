@@ -9,3 +9,5 @@ Call `lock_release` with the JSON string from a prepared policy. Its result is a
 Inspect `get_release(release_id)`, `receipt_count()` and `get_receipt(index)`. A transaction's accepted/finalized status alone does not prove semantic success: inspect its execution result and stored decision. Network finality, availability and validator/provider configuration are environment dependent.
 
 Deployment details and observed transactions are recorded in VALIDATION.md once verified. Do not reuse an address from another project or invent an explorer URL. This is a standalone Intelligent Contracts submission; hosting a website is not required for its contract workflow.
+
+The test harness explicitly pins the compatible `v0.2.16` SDK artifact bundle; it does not follow latest pre-release download URLs. Native direct-mode tests use actual SDK storage and mocked external I/O. The pinned SDK exposes `run_nondet_unsafe` separately, so tests route that function through the official direct-mode captured leader/validator harness. They do not simulate network consensus or finality.

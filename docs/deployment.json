@@ -1,0 +1,18 @@
+{
+  "network": "GenLayer Studio / Studionet",
+  "contract_address": "0x57A928Dc01ad64dE295fD6E50314e6731eC59f7C",
+  "source_commit": "66e52aec337fe00cc068de99fd5b68479ef56575",
+  "source_sha256": "a02261708b963423ab4ebfccb6a58914059d5c23a5abf0e9a4315b435897d351",
+  "deployed_source_matches": true,
+  "release_id": "3310bf6cf4f283a0d445917e35c38770dd5c17a8d07b747e8f8c705f94fd8809",
+  "final_status": "REVIEWED",
+  "final_outcome": "ACCURATE",
+  "round": 2,
+  "receipt_count": 5,
+  "final_receipt_hash": "4ad0ed1e6b3b2c9f7031196c99258667991a03a57b3ad59d8b6b815674f1a785",
+  "assessment_tx": "0xf18ba7ec55eff1395b73285ccc74c3a91c50308d96d1caef2cf9fa7af0794e0f",
+  "challenge_tx": "0xeafbf02525a40c6a5c199c78a94dd8e0ddc9a46d6f54ffe8b21448d2930fbd85",
+  "reassessment_tx": "0x63a368f091605904882fa3217479adc4e45bfaff97e6cec43718f8250b198568",
+  "ci_url": "https://github.com/ANZA24k/ChangelogTruth/actions/runs/46124804757",
+  "scope": "Public calculator release fixture; not a third-party audit or production certification"
+}

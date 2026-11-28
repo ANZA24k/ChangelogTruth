@@ -1,0 +1,126 @@
+[
+  {
+    "actor": "0xcD72fA5B6A496d84B4A10bCFF31D3B7c12346a9e",
+    "event": "LOCKED",
+    "hash": "d5356471bc0a57ec8b6e92550077dd1fce379781f52d4d7d739af8504a61f797",
+    "payload": {
+      "comparison_hash": "0275b0d045b4789b21ad4836eaa7e78c9bf4580436522ce7e674dd16e46a2981"
+    },
+    "policy_hash": "34f3d196327f05bbe9c4933c1a68f81856773aaae6b1ec5bf30df86a700a168b",
+    "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+    "release_id": "3310bf6cf4f283a0d445917e35c38770dd5c17a8d07b747e8f8c705f94fd8809",
+    "sequence": 0,
+    "version": "changelogtruth/1"
+  },
+  {
+    "actor": "0xcD72fA5B6A496d84B4A10bCFF31D3B7c12346a9e",
+    "event": "SUBMITTED",
+    "hash": "1d16316a29849ca7df48d2c38a6ba0c3b362da267f03aa062c46692963338780",
+    "payload": {
+      "evidence_hash": "7b270ad649e7dda80688ade9781b53ee75c3363947b149da5e0d347a4cbe4ec7"
+    },
+    "policy_hash": "34f3d196327f05bbe9c4933c1a68f81856773aaae6b1ec5bf30df86a700a168b",
+    "previous": "d5356471bc0a57ec8b6e92550077dd1fce379781f52d4d7d739af8504a61f797",
+    "release_id": "3310bf6cf4f283a0d445917e35c38770dd5c17a8d07b747e8f8c705f94fd8809",
+    "sequence": 1,
+    "version": "changelogtruth/1"
+  },
+  {
+    "actor": "0xcD72fA5B6A496d84B4A10bCFF31D3B7c12346a9e",
+    "event": "ASSESSED",
+    "hash": "21dc3587b91406f925b4ee6af771392fd98d596e3bef5a2c16dad82023fc10ee",
+    "payload": {
+      "decision": {
+        "assessment": {
+          "breaking": [],
+          "claims": [
+            {
+              "index": 0,
+              "path": "fixtures/product/calculator.py",
+              "quote": "+def subtract(left, right):\n+    return left - right",
+              "reason": "The patch explicitly implements the subtract function as claimed.",
+              "status": "SUPPORTED"
+            }
+          ],
+          "omissions": [],
+          "requirements": [
+            {
+              "index": 0,
+              "path": "fixtures/product/calculator.py",
+              "quote": "+def subtract(left, right):\n+    return left - right",
+              "reason": "The subtract function is added and the existing add function remains in the file.",
+              "status": "MET"
+            }
+          ],
+          "summary": "The release successfully implements the addition of the subtract(left, right) function as claimed and required. The existing add(left, right) API remains intact. No breaking changes or undocumented modifications were found."
+        },
+        "outcome": "ACCURATE",
+        "reason": "ASSESSED"
+      },
+      "decision_hash": "5fc3c9da8a4d7d9ee6a51ee235c6f8cbcb9fa2b4952031de301907de99ea0004",
+      "evidence_hash": "7b270ad649e7dda80688ade9781b53ee75c3363947b149da5e0d347a4cbe4ec7",
+      "round": 1
+    },
+    "policy_hash": "34f3d196327f05bbe9c4933c1a68f81856773aaae6b1ec5bf30df86a700a168b",
+    "previous": "1d16316a29849ca7df48d2c38a6ba0c3b362da267f03aa062c46692963338780",
+    "release_id": "3310bf6cf4f283a0d445917e35c38770dd5c17a8d07b747e8f8c705f94fd8809",
+    "sequence": 2,
+    "version": "changelogtruth/1"
+  },
+  {
+    "actor": "0xcD72fA5B6A496d84B4A10bCFF31D3B7c12346a9e",
+    "event": "DISPUTED",
+    "hash": "a9d0d9004a21f18c44aac656316698a003afde1d66bee3754ed21407e57b53a8",
+    "payload": {
+      "prior_outcome": "ACCURATE",
+      "reason": "Recheck that the existing add(left, right) API remains present and that the new subtraction implementation matches the release notes. Assess only the pinned patch."
+    },
+    "policy_hash": "34f3d196327f05bbe9c4933c1a68f81856773aaae6b1ec5bf30df86a700a168b",
+    "previous": "21dc3587b91406f925b4ee6af771392fd98d596e3bef5a2c16dad82023fc10ee",
+    "release_id": "3310bf6cf4f283a0d445917e35c38770dd5c17a8d07b747e8f8c705f94fd8809",
+    "sequence": 3,
+    "version": "changelogtruth/1"
+  },
+  {
+    "actor": "0xcD72fA5B6A496d84B4A10bCFF31D3B7c12346a9e",
+    "event": "ASSESSED",
+    "hash": "4ad0ed1e6b3b2c9f7031196c99258667991a03a57b3ad59d8b6b815674f1a785",
+    "payload": {
+      "decision": {
+        "assessment": {
+          "breaking": [],
+          "claims": [
+            {
+              "index": 0,
+              "path": "fixtures/product/calculator.py",
+              "quote": "+def subtract(left, right):",
+              "reason": "Patch adds subtract after existing add function.",
+              "status": "SUPPORTED"
+            }
+          ],
+          "omissions": [],
+          "requirements": [
+            {
+              "index": 0,
+              "path": "fixtures/product/calculator.py",
+              "quote": " def add(left, right):",
+              "reason": "add function present in patch context; subtract added.",
+              "status": "MET"
+            }
+          ],
+          "summary": "Patch implements subtract matching notes; add API remains unchanged."
+        },
+        "outcome": "ACCURATE",
+        "reason": "ASSESSED"
+      },
+      "decision_hash": "e444ea4dff2e02fedcd14c1c0c114f33d354835d5ae39b1e59e62cd2d6ba401d",
+      "evidence_hash": "7b270ad649e7dda80688ade9781b53ee75c3363947b149da5e0d347a4cbe4ec7",
+      "round": 2
+    },
+    "policy_hash": "34f3d196327f05bbe9c4933c1a68f81856773aaae6b1ec5bf30df86a700a168b",
+    "previous": "a9d0d9004a21f18c44aac656316698a003afde1d66bee3754ed21407e57b53a8",
+    "release_id": "3310bf6cf4f283a0d445917e35c38770dd5c17a8d07b747e8f8c705f94fd8809",
+    "sequence": 4,
+    "version": "changelogtruth/1"
+  }
+]

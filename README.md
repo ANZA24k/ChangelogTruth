@@ -2,6 +2,10 @@
 
 **Software release notes, checked against the code they describe.**
 
+[Deployed contract](https://explorer-studio.genlayer.com/address/0x57A928Dc01ad64dE295fD6E50314e6731eC59f7C) · [Live verification](docs/VALIDATION.md) · [Submission notes](docs/SUBMISSION.md)
+
+31 tests pass. Live full-consensus assessment and challenged re-review both stored ACCURATE; five hash-linked receipts verified. See the validation record for scope, unsuccessful earlier attempts and exact deployed source hash.
+
 ChangelogTruth is a standalone GenLayer Intelligent Contract for release transparency. A publisher locks exact release notes, claim excerpts, release requirements, full base/head commit IDs, and a SHA-256 commitment to a normalized GitHub comparison. Anyone can trigger assessment; independent GenLayer validators fetch the same authoritative comparison and independently inspect the code. Deterministic logic derives an outcome and appends a hash-linked receipt.
 
 This solves a trust problem between publishers, maintainers and downstream users: release notes can advertise unsupported functionality or omit compatibility-breaking changes. A single off-chain chatbot response gives no immutable input commitment or independent consensus over its findings.

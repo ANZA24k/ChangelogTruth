@@ -36,7 +36,7 @@ def sample():
 def contract(monkeypatch):
     vm = VMContext()
     with vm.activate():
-        c = deploy_contract(ROOT / 'contracts/changelog_truth.py', vm)
+        c = deploy_contract(ROOT / 'contracts/changelog_truth.py', vm, sdk_version='v0.2.16')
         # The pinned Studio SDK exposes unsafe separately; direct mode patches
         # only run_nondet. Both use the same captured leader/validator harness.
         from genlayer import gl

@@ -1,0 +1,4 @@
+genlayer-test==0.20.4
+genvm-linter==0.11.0
+pytest==9.2.0
+ruff==0.17.6

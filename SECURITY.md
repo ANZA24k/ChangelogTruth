@@ -1,0 +1,15 @@
+# Security and trust model
+
+All release notes, code comments, issue snapshots, test reports and challenge reasons are untrusted data. The auditor prompt explicitly disallows following instructions embedded in them. Structured output is bounded, complete and source-quoted; validator execution independently evaluates the source and stable decision fields. Prompt injection remains a model risk and cannot be eliminated by delimiters or schema checks.
+
+No funds, token approvals, secrets or privileged project-wide administrator exist. Owner identity comes only from the transaction sender. Only that owner may submit evidence; ownership cannot transfer and locked policies cannot change. Assessments and challenges are permissionless to support public review. A third party may consume either of the two allowed challenge rounds or trigger an assessment during a temporary GitHub outage. This can record an INCONCLUSIVE result or exhaust review rounds; historical receipts remain visible, and the owner can register a new policy (for example, clarified requirements) to initiate a new assessment. This is not an authorization or funds-loss mechanism.
+
+The comparison URL is constructed from a restricted repository identifier and two lowercase 40-character commit IDs. Artifact retrieval uses a fixed raw.githubusercontent.com host, the locked head commit and validated relative paths. No arbitrary endpoints, ports, query strings, traversal segments or credentials are accepted. GitHub/its infrastructure is trusted for source availability and integrity. HTTP redirects are handled by the GenVM web provider, not followed by contract-selected alternate URLs. Response size is checked after receipt; the provider's transport limits apply before the check.
+
+GitHub comparisons are normalized to stable fields before hashing. The complete returned commit array is required, ranges must be linear, file count is restricted below GitHub's truncation boundary, and patch +/- counts must equal reported additions/deletions. Binary/missing patches and omitted patch content fail closed. Context lines are not a proof of whole-program behavior. Large releases should be split into explicit independently scoped assessments, with no claim of whole-release coverage.
+
+Model output cannot directly set an outcome. Deterministic aggregation checks every checklist row, index, status, nonempty reason and quotation. Evidence quotes must occur literally in a pinned artifact or patch. This does not mathematically prove that the quote supports its claim: independent semantic consensus provides that judgment.
+
+Receipt hashes use sorted, compact, ASCII-escaped JSON encoded as UTF-8, excluding the receipt's own hash field. They provide tamper detection and linkage, not secrecy or signatures independent of the blockchain. All submitted material is public. No code execution or external CI run is performed by the contract.
+
+Report vulnerabilities privately through the repository owner's GitHub contact before publishing exploitable details. No third-party audit is claimed.
